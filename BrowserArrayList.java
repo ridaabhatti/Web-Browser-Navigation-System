@@ -8,14 +8,14 @@ import java.util.NoSuchElementException;
 public class BrowserArrayList<T> implements Iterable<T>, Serializable {
     private static final long serialVersionUID = 1L;
 
-    private T[] data; // array to hold items
-    private int head; // index of front element
-    private int size; // number of elements
+    private T[] data; // Array to hold items
+    private int head; // Index of front element
+    private int size; // Number of elements
 
     // Constructor
     @SuppressWarnings("unchecked")
     public BrowserArrayList() {
-        data = (T[]) new Object[8]; // start with capacity 8
+        data = (T[]) new Object[8]; // Start with capacity 8
         head = 0;
         size = 0;
     }
@@ -36,7 +36,7 @@ public class BrowserArrayList<T> implements Iterable<T>, Serializable {
         head = 0;
     }
 
-    // Add item at the end (enqueue)
+    // Enqueue
     public void addLast(T val) {
         ensureCapacity(size + 1);
         int ti = tailIndex();
@@ -44,7 +44,7 @@ public class BrowserArrayList<T> implements Iterable<T>, Serializable {
         size++;
     }
 
-    // Remove item from the front (dequeue)
+    // Dequeue
     public T removeFirst() {
         if (size == 0) throw new NoSuchElementException("empty");
         T v = data[head];

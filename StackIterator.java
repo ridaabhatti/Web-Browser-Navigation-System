@@ -13,14 +13,14 @@ public class StackIterator<T> implements Iterator<T> {
 
     @Override
     public boolean hasNext() {
-        return cur != null;
+        return cur != null; // true if more elements 
     }
 
     @Override
     public T next() {
         if (cur == null) throw new NoSuchElementException();
         T v = cur.data;
-        cur = cur.prev; // move backwards
+        cur = cur.prev; // move backwards towards bottom
         return v;
     }
 }

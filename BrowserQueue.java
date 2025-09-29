@@ -11,24 +11,24 @@ public class BrowserQueue<T> implements Iterable<T>, Serializable {
     // Underlying data structure 
     private final BrowserArrayList<T> arr = new BrowserArrayList<>();
 
-    // Enqueue, O(1)
+    // Enqueue
     public void enqueue(T val) {
         arr.addLast(val);
     }
 
-    // Dequeue, O(1)
+    // Dequeue
     public T dequeue() {
         if (arr.isEmpty()) throw new NoSuchElementException("empty");
         return arr.removeFirst();
     }
 
-    // Check if queue is empty, O(1)
+    // Check if queue is empty
     public boolean isEmpty() { return arr.isEmpty(); }
 
-    // Return number of elements in  queue, O(1)
+    // Return number of elements in  queue
     public int size() { return arr.size(); }
 
-    // Clear all elements from  queue, O(n)
+    // Clear all elements from  queue
     public void clear() { arr.clear(); }
 
     // Iterator for queue
