@@ -1,5 +1,5 @@
+// Main
 // Program to test the Web Browser Navigation System.
-// Demonstrates visiting sites, back/forward, show/clear history, and session save/restore
 
 
 public class Main {

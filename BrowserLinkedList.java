@@ -2,13 +2,13 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-// Doubly linked list class
+// Doubly linked list 
 // Used to build Stack
 
 public class BrowserLinkedList<T> implements Iterable<T>, Serializable {
     private static final long serialVersionUID = 1L;
 
-    // Node structure for the linked list
+    // Node structure 
     static final class Node<T> implements Serializable {
         private static final long serialVersionUID = 1L;
         T data;
@@ -20,7 +20,7 @@ public class BrowserLinkedList<T> implements Iterable<T>, Serializable {
     private Node<T> tail; // Last node
     private int size;     // Number of elements
 
-    // Add a new node at the end
+    // Add node at the end
     public void addLast(T val) {
         Node<T> n = new Node<>(val);
         if (tail == null) {
@@ -44,19 +44,19 @@ public class BrowserLinkedList<T> implements Iterable<T>, Serializable {
         return v;
     }
 
-    // Look at last node without removing
+    // Look at last node 
     public T peekLast() {
         if (tail == null) throw new NoSuchElementException("empty");
         return tail.data;
     }
 
     // Return the last node 
-    public Node<T> tailNode() { return tail; }
+    Node<T> tailNode() { return tail; }
     public int size() { return size; }
     public boolean isEmpty() { return size == 0; }
     public void clear() { head = tail = null; size = 0; }
 
-    // Allow iteration through list
+    // Iterator for list
     @Override
     public Iterator<T> iterator() {
         return new Iterator<T>() {

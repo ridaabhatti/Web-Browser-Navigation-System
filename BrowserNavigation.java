@@ -1,10 +1,11 @@
 import java.awt.Desktop;
 import java.io.*;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.EmptyStackException;
 import java.util.Iterator;
 
-// Browser navigation system
+// Browser navigation 
 // Handles visit, back, forward, history, save, and restore
 
 public class BrowserNavigation implements Serializable {
@@ -78,7 +79,7 @@ public class BrowserNavigation implements Serializable {
         return "Browsing history cleared.";
     }
 
-    // Save session to file
+    // Save session 
     public String closeBrowser() {
         try {
             SessionState state = new SessionState();
@@ -117,7 +118,7 @@ public class BrowserNavigation implements Serializable {
         }
     }
 
-    // Restore session from file
+    // Restore session 
     public String restoreLastSession() {
         if (!sessionFile.exists()) return "No previous session found.";
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(sessionFile))) {
@@ -134,7 +135,7 @@ public class BrowserNavigation implements Serializable {
 
             currentPage = state.currentPage;
             return "Previous session restored.";
-        } catch (Exception e) {
+        } catch (IOException | ClassNotFoundException e) {
             return "Failed to restore session: " + e.getMessage();
         }
     }
@@ -146,7 +147,8 @@ public class BrowserNavigation implements Serializable {
             if (Desktop.isDesktopSupported()) {
                 Desktop.getDesktop().browse(new URI(url));
             }
-        } catch (Exception ignore) {}
+        } catch (IOException | URISyntaxException ignore) {}
+            // Intentionally ignored
     }
 
     // Class to hold saved session data

@@ -3,7 +3,7 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 
 // Dynamic circular array
-// Used to build Queue
+// Used to build queue
  
 public class BrowserArrayList<T> implements Iterable<T>, Serializable {
     private static final long serialVersionUID = 1L;
@@ -54,7 +54,7 @@ public class BrowserArrayList<T> implements Iterable<T>, Serializable {
         return v;
     }
 
-    // Get item by logical index
+    // Get item by index
     public T get(int logicalIndex) {
         if (logicalIndex < 0 || logicalIndex >= size) throw new IndexOutOfBoundsException();
         int idx = (head + logicalIndex) % capacity();
@@ -74,7 +74,7 @@ public class BrowserArrayList<T> implements Iterable<T>, Serializable {
         size = 0;
     }
 
-    // Allow iteration through array
+    // Iterator for array
     @Override
     public Iterator<T> iterator() {
         return new Iterator<T>() {
