@@ -2,7 +2,7 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-//Dynamic circular array.
+// Dynamic circular array
  
 public class BrowserArrayList<T> implements Iterable<T>, Serializable {
     private static final long serialVersionUID = 1L;

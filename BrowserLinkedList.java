@@ -2,7 +2,7 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-// Custom doubly linked list class
+// Doubly linked list class
 
 public class BrowserLinkedList<T> implements Iterable<T>, Serializable {
     private static final long serialVersionUID = 1L;
