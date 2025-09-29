@@ -3,6 +3,7 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 
 // Dynamic circular array
+// Used to build Queue
  
 public class BrowserArrayList<T> implements Iterable<T>, Serializable {
     private static final long serialVersionUID = 1L;

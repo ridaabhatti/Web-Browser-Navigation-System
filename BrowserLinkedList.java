@@ -3,6 +3,7 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 
 // Doubly linked list class
+// Used to build Stack
 
 public class BrowserLinkedList<T> implements Iterable<T>, Serializable {
     private static final long serialVersionUID = 1L;
