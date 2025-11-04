@@ -1,9 +1,5 @@
 # Web Browser Navigation System
 
-**Name:** Ridaa Bhatti
-**NetID:** RMB220004 
-**Section:** CS 3345.501
-
 ## Implementation Overview:
 
 This project implements a web browser navigation system using custom data structures. The system allows visiting websites, navigating backward/forward, displaying/clearing browsing history, and saving/restoring sessions.
